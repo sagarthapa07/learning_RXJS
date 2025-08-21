@@ -1,0 +1,138 @@
+* Introduction of RSjS
+Full Form = Reactive Extensions For JavaScript
+Ye ek JavaScript library hai jo aapko data streams ke sath kaam karne ki power deti hai.
+
+Normal JS mein hum data ko sync tareeke se handle karte hain.
+Lekin jab aapko aise kaam karne ho jaise:
+
+User input events (keypress, click)
+API calls / HTTP requests
+Timers / delays
+Websockets / real-time data
+To ye sab cheeze asynchronous hoti hain — matlab, kab aayengi ye sure nahi.
+
+RxJS aapko yeh asynchronous data ko "stream" ke form mein handle karne ka ek powerful aur clean tareeka deta hai.
+Stream = Data ka flow over time.
+Jaise:
+Button clicks → stream of events
+API responses → stream of data
+Time intervals → stream of numbers
+
+RxJS in streams ko Observables ke form mein represent karta hai.
+
+*  Observable Pattern
+Observable Pattern ek programming technique hai jisme ek object (Observable) changes ko broadcast karta hai, aur jitne bhi Observers (Subscribers) hain, wo us change ko reactively receive karte hain.
+
+Socho ek FM radio station continuously songs broadcast (emit) karta hai.
+Aap apna radio on karke us frequency ko sunte ho — aap ek subscriber ho.
+
+➡️ Jab radio station song bajata hai, wo emit kar raha hota hai.
+➡️ Jab aap sunte ho, aap receive kar rahe ho.
+
+Jo bhi data time ke saath change ho sakta hai ya asynchronously milta hai, wo Observable ka source ban sakta hai.
+
+🔍 Summary Table: Common Emit Sources
+Source Type||   Emit Karta Hai||Example Operator
+User Events||Click, keypress, mousemove||fromEvent()
+Timers||Numbers over time||interval(), timer()
+Static Data||Array values, constants||of(), from()
+API Calls||JSON/data from server||ajax(),HttpClient.get()
+WebSocket||Live data (chat, stocks)||webSocket()
+Custom||Aapka manually emit kiya data||new Observable()
+
+Yeh sab sources data ko emit karte hain, aur aapka RxJS code usko observe karta hai.
+
+
+
+✅ subscribe() Kya Hai? (Simple Words)
+subscribe() ek method hai jiska use hum Observable se data receive karne ke liye karte hain.
+
+Matlab: Observable data emit karta hai
+subscribe() karta hai us data ko receive aur process
+
+Jab tak aap subscribe() nahi karte, Observable kaam start nahi karta.
+Ye concept ko kehte hain: Lazy by default.
+
+📦 Real-Life Example:
+
+Socho aap ek YouTube channel ho.
+Jab tak koi subscribe nahi karega, usko aapke videos ke baare mein pata hi nahi chalega.
+Jab koi subscribe karta hai, tabhi usko notification milti hai jab aap naya video upload (emit) karte ho.
+
+🔁 RxJS mein bhi same hota hai:
+
+Observable → YouTube channel
+subscribe() → Subscribe button
+observer.next() → Naya video aaya (data emit hua)
+Subscriber → Dekhta hai kya aaya
+
+
+
+🔎 Observer Kya Hota Hai?
+📘 Definition (Simple Words):
+Observer ek object hota hai jisme 3 functions ho sakte hain:
+next() – Jab data aata hai
+error() – Jab koi error aati hai
+complete() – Jab data stream band ho jata hai
+Jab aap .subscribe(observerObject) likhte ho, to aap ek Observer pass kar rahe ho Observable ko.
+
+🧠 Real-Life Example:
+Socho ek courier company (Observable) parcel bhej rahi hai.
+Receiver (Observer) parcel receive karta hai → next()
+Agar galat address ho to → error()
+Jab sab parcel aa jaate hain → complete()
+To jo person parcel receive kar raha hai, wo Observer hai.
+
+
+
+🧠 1. subscribe() — Method
+🔹 Kya hai?
+subscribe() ek method hai jo aap Observable par call karte ho, taaki uska data receive kar sako.
+Ye method internally ek Subscription object return karta hai.
+📦 Kaam:
+Observer ko attach karta hai Observable se
+Data, error, complete ko receive karta hai
+
+📌 Example:
+const subscription = observable.subscribe(observer);
+
+
+🧠 2. Subscription — Object
+🔹 Kya hai?
+Subscription ek object hai jo represent karta hai ki aapka Observable stream se connection bana hua hai ya nahi.
+📦 Kaam:
+Aap isse future mein stream ko cancel/unsubscribe kar sakte ho
+Memory leaks avoid karne ke liye useful hota hai
+
+
+
+Operators
+RxJS mein Operators ka role bahut hi important hota hai. Ye aapko Observable streams ke data ko transform, filter, combine, delay, ya retry karne ki power dete hain.
+
+🔹 Definition:
+RxJS Operators aise functions hote hain jo Observable se aane wale data ko transform ya control karte hain.
+
+Ye exactly waise hi kaam karte hain jaise Array ke map(), filter(), reduce(), bas ye asynchronous streams pe kaam karte hain.
+
+🎯 2. Types of Operators (Categories)
+Type	=>Kaam kya karta hai
+Creation Operators	=>Observable create karte hain (of, from, etc.)
+Transformation Operators	=>Data ko modify karte hain (map, pluck)
+Filtering Operators	=>Data ko filter karte hain (filter, take)
+Combination Operators	=>Multiple streams ko combine karte hain (merge, concat)
+Utility Operators	=>Extra control dete hain (tap, delay)
+Error Handling	=>Error handle karte hain (catchError, retry)
+Multicasting	=>Streams share karne wale (share, publish)
+
+
+Types of Observables
+🎯 Mainly Observables 2 Tareeke se classify hote hain:
+
+Based on Cold & Hot behavior
+
+Special Types (Subjects ke forms)
+
+🔥 1. Cold vs Hot Observables
+Type	Meaning (Simplified)
+Cold Observable	Data tabhi emit karta hai jab koi subscribe kare (fresh data har subscriber ko)
+Hot Observable	Data emit karta hi rehta hai, chahe koi subscriber ho ya na ho (shared data)
